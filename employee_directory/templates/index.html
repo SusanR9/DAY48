@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Employee List</h2>
+
+<!-- Search Form -->
+<form method="GET">
+    <input type="text" name="department" placeholder="Search by department">
+    <button type="submit">Search</button>
+</form>
+
+{% if selected_dept %}
+    <p>Showing results for department: <strong>{{ selected_dept }}</strong></p>
+{% endif %}
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Position</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.position }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No employees found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %} 
+{% block title %}Blog Posts{% endblock %} 
+{% block content %} 
+    <h1>Recent Blog Posts</h1> 
+    <ul> 
+        {% for post in posts %} 
+        <li> 
+            <a href="{{ url_for('post_detail', post_id=post.id) }}">{{ post.title }}</a> 
+        </li> 
+        {% endfor %} 
+    </ul> 
+{% endblock %}

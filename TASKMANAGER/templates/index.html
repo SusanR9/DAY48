@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Tasks</h2>
+
+<ul>
+{% for task in tasks %}
+    <li>
+
+        <!-- Jinja condition for completed -->
+        {% if task.completed %}
+            <strike>{{ task.title }}</strike> ✓
+        {% else %}
+            {{ task.title }}
+            <a href="{{ url_for('complete_task', task_id=loop.index0) }}">
+                Complete
+            </a>
+        {% endif %}
+
+        <a href="{{ url_for('delete_task', task_id=loop.index0) }}"
+           onclick="return confirmDelete()">
+           Delete
+        </a>
+
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}

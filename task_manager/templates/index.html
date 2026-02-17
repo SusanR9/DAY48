@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="{{ url_for('add_task') }}">Add New Task</a>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            {% if task.completed %}
+                <strike>{{ task.name }}</strike>
+            {% else %}
+                {{ task.name }}
+                <a href="{{ url_for('complete_task', task_id=loop.index0) }}">
+                    ✔ Complete
+                </a>
+            {% endif %}
+        </li>
+    {% else %}
+        <p>No tasks available</p>
+    {% endfor %}
+</ul>
+
+{% endblock %}
